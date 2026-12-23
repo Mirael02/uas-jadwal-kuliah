@@ -1,0 +1,65 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f0eee9;
+  font-family: 'Inter', sans-serif;
+}
+
+app-hero-section {
+  display: block;
+}
+
+/* Bagian kartu prodi */
+section {
+  position: relative;
+}
+
+section > div {
+  width: 100%;
+}
+
+/* Kartu prodi */
+section a.group {
+  display: block;
+  min-width: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section a.group:hover {
+  transform: translateY(-5px);
+}
+
+/* Gambar kartu */
+section a.group img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Judul kartu */
+section a.group h3 {
+  line-height: 1.4;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 768px) {
+  section {
+    margin-top: -40px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  section .min-h-\[700px\] {
+    min-height: auto;
+  }
+
+  section .p-6 {
+    padding: 18px;
+  }
+
+  section a.group img {
+    height: 180px;
+  }
+}

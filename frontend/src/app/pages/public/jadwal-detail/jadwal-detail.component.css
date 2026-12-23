@@ -1,0 +1,219 @@
+/* --- ANIMASI DROPDOWN --- */
+.animate-expand {
+  animation: expandDown 0.3s ease-out forwards;
+  transform-origin: top;
+}
+@keyframes expandDown {
+  from {
+    opacity: 0;
+    transform: scaleY(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* --- TATA LETAK TABEL DEKSTOP --- */
+.table-container {
+  max-height: 75vh;
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 25;
+}
+
+/* =========================================
+   MODE CETAK "CLEAN" (YANG BERHASIL)
+   ========================================= */
+@media print {
+  /* 1. Hilangkan Header/Footer Browser */
+  @page {
+    size: landscape;
+    margin: 0; /* Margin 0 mematikan teks localhost/tanggal */
+  }
+
+  /* 2. Sembunyikan elemen website global */
+  body * {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* Double kill untuk Nav dan Footer */
+  nav,
+  footer,
+  header,
+  .footer,
+  .navbar {
+    display: none !important;
+  }
+
+  /* 3. Tampilkan HANYA area cetak */
+  #print-area,
+  #print-area * {
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* 4. POSISIKAN Area Cetak di Layar Paling Depan */
+  #print-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    background-color: white !important;
+
+    /* Padding agar tidak terlalu mepet tepi kertas */
+    padding: 15mm;
+    box-sizing: border-box;
+  }
+
+  /* 5. Paksa Warna Muncul */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Styling Tabel Khusus Cetak */
+  .table-container {
+    display: block !important;
+    max-height: none !important;
+    border: none !important;
+    margin-top: 20px;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 2px solid #051d47;
+  }
+
+  th,
+  td {
+    border: 1px solid #cbd5e1 !important;
+    font-size: 11px !important;
+    padding: 8px !important;
+  }
+
+  /* Header Tabel Solid */
+  thead th {
+    background-color: #051d47 !important;
+    color: white !important;
+    position: static !important;
+  }
+
+  /* Matikan style sticky saat print */
+  .sticky-col {
+    position: static !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Sembunyikan tag visual (Hari Ini/Sekarang) agar bersih */
+  .print-hidden-tag {
+    display: none !important;
+  }
+}
+
+
+/* ==============================
+   PENGATURAN CETAK JADWAL PUBLIK
+================================ */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible !important;
+  }
+
+  #print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  #print-area table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  #print-area th,
+  #print-area td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 7px 4px !important;
+    font-size: 8px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #print-area th {
+    background: #051D47 !important;
+    color: white !important;
+  }
+
+  #print-area td:first-child {
+    font-weight: bold !important;
+    background: #f1f5f9 !important;
+  }
+
+  #print-area td > div {
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    padding: 5px 2px !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  #print-area p {
+    overflow-wrap: anywhere !important;
+  }
+
+  .print-hidden-tag {
+    display: none !important;
+  }
+}

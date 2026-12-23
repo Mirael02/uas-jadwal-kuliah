@@ -1,0 +1,257 @@
+
+<div class="admin-page">
+
+  <!-- NAVBAR ADMIN -->
+  <header class="admin-navbar">
+    <div class="navbar-inner">
+      <a href="/jadwal-page" class="brand">
+        <img src="assets/logo-polinema.png" alt="Logo Polinema"
+          onerror="this.style.display='none'" />
+        <div>
+          <h2>Politeknik Negeri Malang</h2>
+          <span>PSDKU LUMAJANG</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="/jadwal-page">Beranda</a>
+        <a href="/jadwal-page">Jadwal Kuliah</a>
+        <a href="/admin" class="active">Kelola Jadwal</a>
+      </nav>
+
+      <div class="admin-label">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Administrator</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="admin-hero">
+    <div class="hero-content">
+      <p class="hero-breadcrumb">Beranda / Akademik / Admin</p>
+      <h1>Kelola Jadwal Kuliah</h1>
+      <p>Pengelolaan jadwal perkuliahan berdasarkan program studi, kelas, hari, dan waktu perkuliahan.</p>
+    </div>
+    <div class="hero-decoration">ADMIN</div>
+  </section>
+
+  <!-- KONTEN -->
+  <main class="admin-container">
+
+    <div class="page-heading">
+      <div>
+        <span class="section-label">MANAJEMEN AKADEMIK</span>
+        <h2>Data Jadwal Kuliah</h2>
+        <p>Tambah, ubah, dan hapus jadwal perkuliahan.</p>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="export-button excel-button" (click)="unduhExcel()">
+          <i class="fa-solid fa-file-excel"></i>
+          Unduh Excel
+        </button>
+
+        <button type="button" class="export-button pdf-button" (click)="unduhPDF()">
+          <i class="fa-solid fa-file-pdf"></i>
+          Unduh PDF
+        </button>
+
+        <button type="button" class="export-button print-button" (click)="cetakJadwal()">
+          <i class="fa-solid fa-print"></i>
+          Cetak Jadwal
+        </button>
+
+        <button type="button" class="add-button" (click)="openAddModal()">
+          <i class="fa-solid fa-plus"></i>
+          Tambah Jadwal
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <section class="filter-card">
+      <div class="filter-title">
+        <i class="fa-solid fa-filter"></i>
+        Filter Jadwal
+      </div>
+
+      <div class="filter-controls">
+        <select [(ngModel)]="selectedProdi" (ngModelChange)="onProdiChange()">
+          @for (prodi of prodiList; track prodi.id) {
+            <option [value]="prodi.id">
+              {{ prodi.name }} - {{ prodi.fullName }}
+            </option>
+          }
+        </select>
+
+        <select [(ngModel)]="selectedKelas">
+          <option value="">Semua Kelas</option>
+          @for (kelas of kelasList; track kelas) {
+            <option [value]="kelas">{{ kelas }}</option>
+          }
+        </select>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input [(ngModel)]="searchTerm" type="text"
+            placeholder="Cari mata kuliah atau dosen..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- TABEL -->
+    <section class="table-card">
+      <div class="table-heading">
+        <div>
+          <h3>Daftar Perkuliahan</h3>
+          <p>Data jadwal sesuai filter yang dipilih.</p>
+        </div>
+        <span class="total-badge">{{ data.length }} Jadwal</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kelas</th>
+              <th>Hari</th>
+              <th>Waktu</th>
+              <th>Mata Kuliah</th>
+              <th>Dosen</th>
+              <th>Ruangan</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of data; track row.id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td><span class="class-badge">{{ row.kelas }}</span></td>
+                <td>{{ row.hari }}</td>
+                <td class="time-cell">{{ row.waktu }}</td>
+                <td class="subject-cell">{{ row.matkul }}</td>
+                <td>{{ row.dosen }}</td>
+                <td>{{ row.ruang }}</td>
+                <td>
+                  <div class="action-buttons">
+                    <button type="button" class="edit-button"
+                      title="Edit jadwal" (click)="editJadwal(row)">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+
+                    <button type="button" class="delete-button"
+                      title="Hapus jadwal" (click)="hapusJadwal(row)">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            @if (data.length === 0) {
+              <tr>
+                <td colspan="8" class="empty-state">
+                  <i class="fa-regular fa-calendar-xmark"></i>
+                  <h4>Belum Ada Jadwal</h4>
+                  <p>Belum ada jadwal untuk pilihan prodi dan kelas ini.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        Menampilkan {{ data.length }} data jadwal kuliah
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL TAMBAH / EDIT -->
+  @if (showModal) {
+    <div class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-heading">
+          <div>
+            <span class="section-label">MANAJEMEN JADWAL</span>
+            <h3>{{ editId !== null ? 'Edit Jadwal' : 'Tambah Jadwal Baru' }}</h3>
+          </div>
+
+          <button type="button" class="close-button" (click)="closeModal()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Program Studi
+            <select [(ngModel)]="form.prodiId">
+              @for (prodi of prodiList; track prodi.id) {
+                <option [value]="prodi.id">{{ prodi.name }} - {{ prodi.fullName }}</option>
+              }
+            </select>
+          </label>
+
+          <label>
+            Kelas
+            <input [(ngModel)]="form.kelas" placeholder="Contoh: 1A" />
+          </label>
+
+          <label>
+            Hari
+            <select [(ngModel)]="form.hari">
+              <option>Senin</option>
+              <option>Selasa</option>
+              <option>Rabu</option>
+              <option>Kamis</option>
+              <option>Jumat</option>
+            </select>
+          </label>
+
+          <label>
+            Mata Kuliah
+            <input [(ngModel)]="form.matkul" placeholder="Nama mata kuliah" />
+          </label>
+
+          <label>
+            Jam Mulai
+            <input type="time" [(ngModel)]="form.waktuMulai" />
+          </label>
+
+          <label>
+            Jam Selesai
+            <input type="time" [(ngModel)]="form.waktuSelesai" />
+          </label>
+
+          <label>
+            Dosen Pengampu
+            <input [(ngModel)]="form.dosen" placeholder="Nama dosen" />
+          </label>
+
+          <label>
+            Ruangan
+            <input [(ngModel)]="form.ruang" placeholder="Contoh: LAB A" />
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-button" (click)="closeModal()">Batal</button>
+          <button type="button" class="save-button" (click)="simpanJadwal()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan Jadwal
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    © Politeknik Negeri Malang - PSDKU Lumajang
+  </footer>
+
+</div>

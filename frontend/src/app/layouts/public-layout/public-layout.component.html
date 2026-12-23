@@ -1,0 +1,201 @@
+<div class="min-h-screen flex flex-col bg-gray-50">
+  <!-- Navbar Atas -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="container mx-auto max-w-7xl px-4 md:px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a routerLink="/jadwal-page" class="flex items-center gap-3 shrink-0">
+          <!-- Ganti path logo sesuai file yang ada di folder assets/ kamu -->
+          <img
+            src="assets/logo-polinema.png"
+            alt="Logo Polinema PSDKU Lumajang"
+            class="h-11 w-11 object-contain"
+            onerror="this.style.display='none'"
+          />
+          <div class="leading-tight">
+            <p class="text-sm md:text-base font-bold text-[#0F2C56] font-['Inter']">
+              Politeknik Negeri Malang
+            </p>
+            <p class="text-[11px] font-bold tracking-wider text-[#FF7F11] uppercase">
+              PSDKU LUMAJANG
+            </p>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-[#0F2C56]">
+          <a
+            routerLink="/"
+            class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors"
+          >
+            Beranda
+          </a>
+
+          <div class="relative group">
+            <button
+              type="button"
+              class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors flex items-center gap-1.5"
+            >
+              Profil Kampus
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="relative group">
+            <a
+              routerLink="/jadwal-page"
+              routerLinkActive="text-[#FF7F11] bg-[#0F2C56]/5 font-semibold"
+              class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors flex items-center gap-1.5"
+            >
+              Akademik
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </a>
+            <!-- Dropdown Akademik -->
+            <div
+              class="absolute left-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
+            >
+              <div class="bg-white rounded-xl shadow-xl border border-gray-100 py-2">
+                <a
+                  routerLink="/jadwal-page"
+                  class="block px-4 py-2.5 text-sm text-[#0F2C56] hover:bg-[#FF7F11]/10 hover:text-[#FF7F11] font-medium"
+                >
+                  Jadwal Kuliah
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <button
+              type="button"
+              class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors flex items-center gap-1.5"
+            >
+              Kemahasiswaan
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="relative group">
+            <button
+              type="button"
+              class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors flex items-center gap-1.5"
+            >
+              Informasi
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+          </div>
+
+          <a
+            href="#footer-kontak"
+            class="px-3.5 py-2 rounded-lg hover:text-[#FF7F11] hover:bg-gray-50 transition-colors"
+          >
+            Kontak
+          </a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button
+          type="button"
+          (click)="toggleMobileMenu()"
+          class="lg:hidden p-2 rounded-lg text-[#0F2C56] hover:bg-gray-100"
+          aria-label="Buka menu"
+        >
+          <i class="fa-solid" [ngClass]="mobileMenuOpen ? 'fa-xmark text-xl' : 'fa-bars text-xl'"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div *ngIf="mobileMenuOpen" class="lg:hidden border-t border-gray-100 py-3 space-y-1 text-sm font-medium text-[#0F2C56]">
+        <a routerLink="/" (click)="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-gray-50">Beranda</a>
+        <a routerLink="/jadwal-page" (click)="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-[#FF7F11] bg-[#0F2C56]/5 font-semibold">
+          Akademik — Jadwal Kuliah
+        </a>
+        <a href="#footer-kontak" (click)="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-gray-50">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Halaman -->
+  <main class="flex-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer-kontak" class="bg-[#0F2C56] text-white pt-14 pb-8">
+    <div class="container mx-auto max-w-7xl px-4 md:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img
+              src="assets/logo-polinema.png"
+              alt="Logo Polinema"
+              class="h-12 w-12 object-contain"
+              onerror="this.style.display='none'"
+            />
+            <div class="leading-tight">
+              <p class="font-bold text-base">Politeknik Negeri Malang</p>
+              <p class="text-[11px] font-bold tracking-wider text-[#FF7F11] uppercase">
+                PSDKU LUMAJANG
+              </p>
+            </div>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed">
+            Kampus vokasi unggulan yang mencetak lulusan kompeten, berkarakter, dan siap kerja di era digital.
+          </p>
+        </div>
+
+        <!-- Program Studi -->
+        <div>
+          <h4 class="font-bold text-base mb-4 border-b border-[#FF7F11] inline-block pb-1">
+            Program Studi
+          </h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a [routerLink]="['/jadwal', 'teknologi-informasi']" class="hover:text-[#FF7F11] transition-colors">D-III Teknologi Informasi</a></li>
+            <li><a [routerLink]="['/jadwal', 'teknik-sipil']" class="hover:text-[#FF7F11] transition-colors">D-III Teknik Sipil</a></li>
+            <li><a [routerLink]="['/jadwal', 'akuntansi']" class="hover:text-[#FF7F11] transition-colors">D-III Akuntansi</a></li>
+            <li><a [routerLink]="['/jadwal', 'teknik-otomotif']" class="hover:text-[#FF7F11] transition-colors">D-IV Teknologi Rekayasa Otomotif</a></li>
+          </ul>
+        </div>
+
+        <!-- Akses Cepat -->
+        <div>
+          <h4 class="font-bold text-base mb-4 border-b border-[#FF7F11] inline-block pb-1">
+            Akses Cepat
+          </h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#" class="hover:text-[#FF7F11] transition-colors">PMB</a></li>
+            <li><a href="#" class="hover:text-[#FF7F11] transition-colors">Job Portal &amp; Karir</a></li>
+            <li><a routerLink="/jadwal-page" class="hover:text-[#FF7F11] transition-colors">Kalender Akademik</a></li>
+            <li><a href="#" class="hover:text-[#FF7F11] transition-colors">Portal SIAKAD</a></li>
+          </ul>
+        </div>
+
+        <!-- Hubungi Kami -->
+        <div>
+          <h4 class="font-bold text-base mb-4 border-b border-[#FF7F11] inline-block pb-1">
+            Hubungi Kami
+          </h4>
+          <ul class="space-y-3 text-sm text-white/75">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-[#FF7F11] mt-1"></i>
+              <span>Jl. Raya Lumajang (sesuaikan alamat lengkap kampus)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-[#FF7F11]"></i>
+              <span>(0334) 489424</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-[#FF7F11]"></i>
+              <span>admin@polinema.ac.id</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-white/50">
+        &copy; Politeknik Negeri Malang PSDKU Lumajang. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
